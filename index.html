@@ -205,8 +205,17 @@
       color: #9dc6ff;
     }
 
+    .spec-hcmus {
+      color: #003e87;
+      text-shadow:
+        1px 0 0 rgba(226, 232, 240, 0.85),
+        -1px 0 0 rgba(226, 232, 240, 0.85),
+        0 1px 0 rgba(226, 232, 240, 0.85),
+        0 -1px 0 rgba(226, 232, 240, 0.85);
+    }
+
     .spec-arch {
-      color: #1793d1;
+      color: #1696d3;
     }
 
     .spec-cachy {
@@ -218,12 +227,12 @@
     }
 
     .spec-yorushika {
-      color: #05070c;
-      text-shadow:
-        1px 0 0 rgba(226, 232, 240, 0.85),
-        -1px 0 0 rgba(226, 232, 240, 0.85),
-        0 1px 0 rgba(226, 232, 240, 0.85),
-        0 -1px 0 rgba(226, 232, 240, 0.85);
+      display: inline-block;
+      background: linear-gradient(180deg, #fff4fa 0%, #ffc6e0 48%, #ff76b2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(1px 1px 0 #050d20);
     }
 
     .spec-dgrey {
@@ -231,19 +240,21 @@
     }
 
     .spec-miku {
-      color: #39c5bb;
+      color: #00ddc0;
     }
 
-    .spec-leek {
-      color: #4ade80;
+    .spec-miku-light {
+      color: #33e7f7;
     }
 
     .jp-pixel {
       font-family: "DotGothic16", "Press Start 2P", monospace;
+      font-weight: 700;
       font-size: 1.28em;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       line-height: 1;
       vertical-align: -0.04em;
+      text-shadow: 1px 0 0 currentColor;
     }
 
     .links {
@@ -431,13 +442,13 @@
         </svg>
         <div>
           <span class="spec-val">1st-yr cs major</span>
-          <span class="spec-dim"> @ vnu-hcmus</span>
+          <span class="spec-hcmus"> @ vnu-hcmus</span>
         </div>
       </div>
 
       <div class="spec-row">
         <!-- Pixel Arch Linux icon -->
-        <svg class="spec-icon" viewBox="0 0 16 16" fill="#4fc3f7" aria-hidden="true">
+        <svg class="spec-icon" viewBox="0 0 16 16" fill="#1696d3" aria-hidden="true">
           <rect x="7" y="1" width="2" height="2"/>
           <rect x="6" y="3" width="4" height="2"/>
           <rect x="5" y="5" width="6" height="2"/>
@@ -451,7 +462,7 @@
         </svg>
         <div>
           <span class="spec-key">os</span>
-          <span class="spec-arch">arch linux</span>
+          <span class="spec-arch">arch</span><span class="spec-val"> linux</span>
           <span class="spec-cachy"> (cachyos)</span>
         </div>
       </div>
@@ -604,7 +615,7 @@
         <div>
           <span class="spec-key">fav diva</span>
           <span class="spec-miku jp-pixel">初音ミク</span>
-          <span class="spec-leek"> #39</span>
+          <span class="spec-miku-light"> #39</span>
         </div>
       </div>
     </section>
