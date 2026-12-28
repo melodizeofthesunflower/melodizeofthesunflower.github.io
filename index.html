@@ -77,6 +77,11 @@
         -2px 2px 0 #051c3d;
     }
 
+    .hero-prompt {
+      color: #67e89d;
+      margin-right: 6px;
+    }
+
     .pi-logo {
       width: 52px;
       height: 60px;
@@ -264,7 +269,7 @@
       <canvas id="nyan" width="320" height="120" title="Click for turbo!" role="img" aria-label="Animated pixel art Nyan Cat flying with a rainbow trail"></canvas>
     </div>
 
-    <h1 class="hero-title">hi, i'm melodize — just call me mel!</h1>
+    <h1 class="hero-title"><span class="hero-prompt">&gt;</span>hi, i'm melodize — just call me mel!</h1>
 
     <img id="pi-logo" class="pi-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAeCAYAAAAy2w7YAAAA50lEQVR4nNVWUQ6DIAy1BDnFPMp2+HmUeQr5YNkipu2KAQouvi9F815bXgswNEIIIfA1AID4bLTkEdL38Xbf120Nec5/bnqQd1tKUAK/zFCd0VHU6+sprlcJcRK/Rc0rgrMhQh+H4M3jUWIRTpIDklGC4DDSXKjs/VchJxihi1CqvNct3WlCK2oHDNVkSAE3b5zg3Us3bkPAaG2bi6KMaqfCzx71OCqIUC8Bh8ptWokAAGBiPultSyP4Zf66OTqN7GnIgHROXXcEOWX/FGWk6Z8Ig2+TvbLZM5LENBeRQQAh4e5qJXIq3jPii1jtDut4AAAAAElFTkSuQmCC" width="52" height="60" title="Click for Spring Thief mode" alt="Mel pixel music-note pi emblem" />
 
@@ -382,36 +387,56 @@
       </div>
 
       <div class="spec-row">
-        <!-- Pixel Yorushika logo (two facing crescent moons + 6:00 eye slit) -->
-        <svg class="spec-icon" viewBox="0 0 18 16" fill="none" aria-hidden="true">
-          <!-- Left crescent moon -->
-          <rect x="5" y="1" width="2" height="1" fill="#ffffff"/>
-          <rect x="3" y="2" width="3" height="1" fill="#ffffff"/>
-          <rect x="2" y="3" width="3" height="1" fill="#ffffff"/>
-          <rect x="2" y="4" width="2" height="1" fill="#ffffff"/>
-          <rect x="1" y="5" width="2" height="6" fill="#ffffff"/>
-          <rect x="2" y="11" width="2" height="1" fill="#ffffff"/>
-          <rect x="2" y="12" width="3" height="1" fill="#ffffff"/>
-          <rect x="3" y="13" width="3" height="1" fill="#ffffff"/>
-          <rect x="5" y="14" width="2" height="1" fill="#ffffff"/>
-          <!-- Right crescent moon -->
-          <rect x="11" y="1" width="2" height="1" fill="#ffffff"/>
-          <rect x="12" y="2" width="3" height="1" fill="#ffffff"/>
-          <rect x="13" y="3" width="3" height="1" fill="#ffffff"/>
-          <rect x="14" y="4" width="2" height="1" fill="#ffffff"/>
-          <rect x="15" y="5" width="2" height="6" fill="#ffffff"/>
-          <rect x="14" y="11" width="2" height="1" fill="#ffffff"/>
-          <rect x="13" y="12" width="3" height="1" fill="#ffffff"/>
-          <rect x="12" y="13" width="3" height="1" fill="#ffffff"/>
-          <rect x="11" y="14" width="2" height="1" fill="#ffffff"/>
-          <!-- Center 6:00 clock hands / eye pupil -->
-          <rect x="8" y="3" width="2" height="10" fill="#e2f1ff"/>
-          <rect x="7" y="7" width="4" height="2" fill="#ffa8d0"/>
+        <!-- Pixel Yorushika logo matching official emblem (eye wings + thin ring + 6:00 hourglass pupil) -->
+        <svg class="spec-icon" viewBox="0 0 25 16" fill="none" aria-hidden="true">
+          <!-- Left outer pointed crescent -->
+          <rect x="5" y="3" width="1" height="1" fill="#ffffff"/>
+          <rect x="3" y="4" width="2" height="1" fill="#ffffff"/>
+          <rect x="2" y="5" width="3" height="1" fill="#ffffff"/>
+          <rect x="1" y="6" width="3" height="1" fill="#ffffff"/>
+          <rect x="0" y="7" width="4" height="2" fill="#ffffff"/>
+          <rect x="1" y="9" width="3" height="1" fill="#ffffff"/>
+          <rect x="2" y="10" width="3" height="1" fill="#ffffff"/>
+          <rect x="3" y="11" width="2" height="1" fill="#ffffff"/>
+          <rect x="5" y="12" width="1" height="1" fill="#ffffff"/>
+          <!-- Right outer pointed crescent -->
+          <rect x="19" y="3" width="1" height="1" fill="#ffffff"/>
+          <rect x="20" y="4" width="2" height="1" fill="#ffffff"/>
+          <rect x="20" y="5" width="3" height="1" fill="#ffffff"/>
+          <rect x="21" y="6" width="3" height="1" fill="#ffffff"/>
+          <rect x="21" y="7" width="4" height="2" fill="#ffffff"/>
+          <rect x="21" y="9" width="3" height="1" fill="#ffffff"/>
+          <rect x="20" y="10" width="3" height="1" fill="#ffffff"/>
+          <rect x="20" y="11" width="2" height="1" fill="#ffffff"/>
+          <rect x="19" y="12" width="1" height="1" fill="#ffffff"/>
+          <!-- Thin circular ring -->
+          <rect x="10" y="1" width="5" height="1" fill="#ffffff"/>
+          <rect x="8" y="2" width="2" height="1" fill="#ffffff"/>
+          <rect x="15" y="2" width="2" height="1" fill="#ffffff"/>
+          <rect x="7" y="3" width="1" height="1" fill="#ffffff"/>
+          <rect x="17" y="3" width="1" height="1" fill="#ffffff"/>
+          <rect x="6" y="4" width="1" height="2" fill="#ffffff"/>
+          <rect x="18" y="4" width="1" height="2" fill="#ffffff"/>
+          <rect x="5" y="6" width="1" height="4" fill="#ffffff"/>
+          <rect x="19" y="6" width="1" height="4" fill="#ffffff"/>
+          <rect x="6" y="10" width="1" height="2" fill="#ffffff"/>
+          <rect x="18" y="10" width="1" height="2" fill="#ffffff"/>
+          <rect x="7" y="12" width="1" height="1" fill="#ffffff"/>
+          <rect x="17" y="12" width="1" height="1" fill="#ffffff"/>
+          <rect x="8" y="13" width="2" height="1" fill="#ffffff"/>
+          <rect x="15" y="13" width="2" height="1" fill="#ffffff"/>
+          <rect x="10" y="14" width="5" height="1" fill="#ffffff"/>
+          <!-- Center 6:00 pinched hourglass hands -->
+          <rect x="12" y="2" width="1" height="1" fill="#ffffff"/>
+          <rect x="11" y="3" width="3" height="5" fill="#ffffff"/>
+          <rect x="12" y="8" width="1" height="2" fill="#ffffff"/>
+          <rect x="11" y="10" width="3" height="3" fill="#ffffff"/>
+          <rect x="12" y="13" width="1" height="1" fill="#ffffff"/>
         </svg>
         <div>
-          <span class="spec-key">bgm</span>
+          <span class="spec-key">music</span>
           <span class="spec-val">yorushika</span>
-          <span class="spec-dim"> // on repeat</span>
+          <span class="spec-dim"> // in rotation</span>
         </div>
       </div>
     </section>
