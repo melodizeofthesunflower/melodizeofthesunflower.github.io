@@ -148,12 +148,6 @@
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.4s steps(4);
-    }
-
-    body.sakura-mode #petals {
-      opacity: 1;
     }
 
     .sub-wip {
@@ -1016,12 +1010,30 @@
         petalsCanvas.height = Math.ceil(window.innerHeight);
       }
 
-      function spawnPetal(randomY) {
+      function targetPetalCount() {
+        return Math.max(32, Math.min(60, Math.floor(window.innerWidth / 22)));
+      }
+
+      function spawnPetal(mode) {
         const cw = Math.ceil(petalsCanvas.width / PP);
         const ch = Math.ceil(petalsCanvas.height / PP);
+        let x = Math.random() * (cw + 40);
+        let y;
+        if (mode === "initial") {
+          if (Math.random() < 0.45) {
+            const fromRight = Math.random() < 0.55;
+            const branchSpan = Math.min(65, cw * 0.45);
+            x = fromRight ? cw - Math.random() * branchSpan : Math.random() * branchSpan;
+            y = Math.random() * Math.min(34, ch * 0.22);
+          } else {
+            y = -2 - Math.random() * Math.max(40, ch * 0.65);
+          }
+        } else {
+          y = -3 - Math.random() * 18;
+        }
         return {
-          x: Math.random() * (cw + 40),
-          y: randomY ? Math.random() * ch : -4 - Math.random() * 20,
+          x,
+          y,
           vx: -(0.22 + Math.random() * 0.35),
           vy: 0.25 + Math.random() * 0.35,
           swayAmp: 0.2 + Math.random() * 0.45,
@@ -1033,10 +1045,9 @@
         };
       }
 
-      function initPetals() {
-        petals = [];
-        const count = Math.max(32, Math.min(60, Math.floor(window.innerWidth / 22)));
-        for (let i = 0; i < count; i++) petals.push(spawnPetal(true));
+      function topUpPetals() {
+        const needed = targetPetalCount() - petals.length;
+        for (let i = 0; i < needed; i++) petals.push(spawnPetal("initial"));
       }
 
       function drawPetal(p) {
@@ -1068,7 +1079,7 @@
       }
 
       function stepPetals(ts) {
-        if (!sakuraActive) {
+        if (!sakuraActive && petals.length === 0) {
           pctx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
           petalRaf = null;
           return;
@@ -1078,7 +1089,7 @@
           pctx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
           const cw = Math.ceil(petalsCanvas.width / PP);
           const ch = Math.ceil(petalsCanvas.height / PP);
-          for (let i = 0; i < petals.length; i++) {
+          for (let i = petals.length - 1; i >= 0; i--) {
             const p = petals[i];
             p.phase += p.swayFreq;
             p.x += p.vx + Math.sin(p.phase) * p.swayAmp;
@@ -1089,9 +1100,21 @@
               p.rot = (p.rot + 1) % 4;
             }
             if (p.y > ch + 4 || p.x < -8) {
-              petals[i] = spawnPetal(false);
+              if (sakuraActive) {
+                petals[i] = spawnPetal("top");
+              } else {
+                petals.splice(i, 1);
+              }
+              continue;
             }
-            drawPetal(p);
+            if (p.y >= -3 && p.x <= cw + 4) {
+              drawPetal(p);
+            }
+          }
+          if (!sakuraActive && petals.length === 0) {
+            pctx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+            petalRaf = null;
+            return;
           }
         }
         petalRaf = requestAnimationFrame(stepPetals);
@@ -1100,7 +1123,7 @@
       resizePetals();
       window.addEventListener("resize", () => {
         resizePetals();
-        if (sakuraActive) initPetals();
+        if (sakuraActive) topUpPetals();
       });
 
       logoEl.addEventListener("click", () => {
@@ -1109,8 +1132,14 @@
         logoEl.classList.toggle("sakura-on", sakuraActive);
         document.body.classList.toggle("sakura-mode", sakuraActive);
         if (sakuraActive) {
-          initPetals();
-          if (!petalRaf) petalRaf = requestAnimationFrame(stepPetals);
+          topUpPetals();
+          if (!petalRaf) {
+            lastPetalTs = 0;
+            petalRaf = requestAnimationFrame(stepPetals);
+          }
+        } else {
+          // Drop queued offscreen petals so no new ones appear; let visible falling ones finish drifting away.
+          petals = petals.filter((p) => p.y >= -2);
         }
       });
     })();
