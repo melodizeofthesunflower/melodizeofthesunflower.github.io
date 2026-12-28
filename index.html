@@ -269,7 +269,7 @@
       text-shadow: 2px 2px 0 rgba(5, 28, 61, 0.78);
       border: 4px solid #ffffff;
       box-shadow:
-        -4px 4px 0 #051c3d,
+        4px 4px 0 #051c3d,
         inset 0 -4px 0 rgba(0, 0, 0, 0.28);
       transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), background-color 0.08s steps(2);
     }
@@ -278,15 +278,15 @@
       content: "";
       position: absolute;
       top: -8px;
-      right: -8px;
-      left: -4px;
+      left: -8px;
+      right: -4px;
       bottom: -4px;
       pointer-events: none;
       border-top: 4px solid transparent;
-      border-right: 4px solid transparent;
-      border-left: 0;
+      border-left: 4px solid transparent;
+      border-right: 0;
       border-bottom: 0;
-      border-image: linear-gradient(225deg, #fff4fa 0%, #ffb7d5 48%, #ff76b2 100%) 1;
+      border-image: linear-gradient(135deg, #fff4fa 0%, #ffb7d5 48%, #ff76b2 100%) 1;
       opacity: 0;
       transition: opacity 0.08s steps(2);
     }
@@ -294,12 +294,12 @@
     .pixel-btn:hover,
     .pixel-btn:focus-visible {
       outline: none;
-      transform: translate(2px, -2px);
+      transform: translate(-2px, -2px);
       background: rgba(18, 38, 78, 0.92);
       border-color: transparent;
       border-image: linear-gradient(180deg, #33e7f7 0%, #07f2ff 30%, #0eeadf 65%, #00ddc0 100%) 1;
       box-shadow:
-        -6px 6px 0 #051c3d,
+        6px 6px 0 #051c3d,
         inset 0 -4px 0 rgba(0, 0, 0, 0.25);
     }
 
@@ -309,8 +309,8 @@
     }
 
     .pixel-btn:active {
-      transform: translate(-3px, 3px);
-      box-shadow: -1px 1px 0 #051c3d;
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 #051c3d;
     }
 
     .pixel-btn svg {
