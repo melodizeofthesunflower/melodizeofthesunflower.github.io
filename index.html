@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>mel · mldz</title>
-  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA8UlEQVR4nO1XQRLCMAgMTMwr9Cn6eH2KvqIecDhkJpNCxQaso+6xtOySLCRNaWNARFIiohkRgMiFnqQVUny3P4rP8yip5b1yOKmxPJL4FdxvF3BfgaUqp+tZfO4qoHTJa5X9CmrVqwLYsZJpalUt+VJyC7IWUBKbK7MCRxN8tIDyxIDhAizbhGlj4FcLmJq21ZBTMNqhJJ2ImN4IabhhVHtZgWs/9JiCDNUDEUeySQAFEWvbhhHk7PaWcOnkzFEGZDLuuup8k2fIAO1y+RujuDj2/yoBnv0vCgDl7yWq+pkATYTXBVQCaIHe7RHkf/AKPACx1YtYB3XdOQAAAABJRU5ErkJggg==" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nGNgGGDASAtD/3/59R/DIh42rHYxUdNSGMYmzypji1WchVJLiVHHpuGMU46FEoNJAb+fHGakegjg8+WvG3uxihPngDdfibPUxg+rL/8/eP8f2QxcvsfpAEYFQUZsiebXkU0YluMznBjAgksCh8EojqLUchCgWjYkF7CQpPrZR5LUsYXFDnwI/CYQTUwMAwyYhrUDfq1aTOVE+OgDyer+r7gAz7qMEQaMAxoFrFgKNyZyDGIryaWKg8h2ALVKQRDAmQb+9xzArJKfEJkGiFXHgMUBWC2mAmCbUEs4Cv5TyXLGEgdGZAthbGzRxkItn6ADkGWMJQ7wlE/VFtFvEhIgIbUsKLxXnxjoDZhIUcy2rHtgHUDN/I/VAYxdfoz09D2GA3A5AmY5tX0Pto/YioMWlo8CUAgAALlRgs7uDj++AAAAAElFTkSuQmCC" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
@@ -80,6 +80,16 @@
     .hero-prompt {
       color: #67e89d;
       margin-right: 6px;
+    }
+
+    .spring-ombre {
+      display: inline-block;
+      background: linear-gradient(180deg, #fff4fa 0%, #ffc6e0 48%, #ff76b2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(3px 3px 0 #051c3d) drop-shadow(-1px -1px 0 #051c3d);
     }
 
     .pi-logo {
@@ -269,17 +279,43 @@
       <canvas id="nyan" width="320" height="120" title="Click for turbo!" role="img" aria-label="Animated pixel art Nyan Cat flying with a rainbow trail"></canvas>
     </div>
 
-    <h1 class="hero-title"><span class="hero-prompt">&gt;</span>hi, i'm melodize — just call me mel!</h1>
+    <h1 class="hero-title"><span class="hero-prompt">&gt;</span>hi, i'm <span class="spring-ombre">melodize</span> — just call me <span class="spring-ombre">mel</span>!</h1>
 
-    <img id="pi-logo" class="pi-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAeCAYAAAAy2w7YAAAA50lEQVR4nNVWUQ6DIAy1BDnFPMp2+HmUeQr5YNkipu2KAQouvi9F815bXgswNEIIIfA1AID4bLTkEdL38Xbf120Nec5/bnqQd1tKUAK/zFCd0VHU6+sprlcJcRK/Rc0rgrMhQh+H4M3jUWIRTpIDklGC4DDSXKjs/VchJxihi1CqvNct3WlCK2oHDNVkSAE3b5zg3Us3bkPAaG2bi6KMaqfCzx71OCqIUC8Bh8ptWokAAGBiPultSyP4Zf66OTqN7GnIgHROXXcEOWX/FGWk6Z8Ig2+TvbLZM5LENBeRQQAh4e5qJXIq3jPii1jtDut4AAAAAElFTkSuQmCC" width="52" height="60" title="Click for Spring Thief mode" alt="Mel pixel music-note pi emblem" />
+    <img id="pi-logo" class="pi-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAeCAYAAAAy2w7YAAABN0lEQVR4nGNkoBL4/+XXf3QxRh42RhibiVLD/0MxNnlWGVu4OAs5hhOjjk3DGYXPQqoBpIDfTw4zku0jfK7+dWMvVnFUi958Jc5wGz+srv7/4P1/ZDOQfYNiEaOCICNy5MFdeWQThiXohhADUIIOhwEolpNjCcXJmxRAODE8+0icSc8g6tjCYunno99YgpduQcc0ZC36tWoxmYnh0QfibHiEUPd/xQV4lmCMMGCkS9CxQgsBoi1iK8mlyEImUhSTWypgxNH/ngOYVcUTIuPoyQfCFmG1gAqAbUItnM1ELUsYSxwYkQ2GsWHBTVTFh2wAPvD7yWFGxhIHeEojq4YlJSH8xqKWheHVJwZ6ACZCCtiWddPHIkrzDwwwMXb5MdLaN3AfYbMMZgk1fMMAsgOZg94KopYldAUAPYOCziCBaUsAAAAASUVORK5CYII=" width="52" height="60" title="Click for Spring Thief mode" alt="Mel pixel music-note pi emblem" />
 
     <section class="dev-card" aria-label="About Mel">
       <div class="spec-row">
-        <!-- Pixel terminal / dev icon -->
+        <!-- Pixel Tux Linux Penguin icon -->
         <svg class="spec-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <rect x="1" y="2" width="14" height="12" fill="#09152b" stroke="#67e89d" stroke-width="2"/>
-          <path d="M4 6h1v1h1v1H5v1H4V8h1V7H4V6z" fill="#67e89d"/>
-          <rect x="8" y="9" width="4" height="1.5" fill="#67e89d"/>
+          <!-- Subtle slate head rim so black penguin pops cleanly -->
+          <rect x="5" y="0" width="6" height="1" fill="#64748b"/>
+          <rect x="4" y="1" width="1" height="1" fill="#64748b"/>
+          <rect x="11" y="1" width="1" height="1" fill="#64748b"/>
+          <!-- Black head & body silhouette -->
+          <rect x="5" y="1" width="6" height="6" fill="#0d1321"/>
+          <rect x="4" y="2" width="8" height="11" fill="#0d1321"/>
+          <rect x="3" y="7" width="10" height="5" fill="#0d1321"/>
+          <!-- Side flippers -->
+          <rect x="2" y="8" width="2" height="4" fill="#1e293b"/>
+          <rect x="12" y="8" width="2" height="4" fill="#1e293b"/>
+          <rect x="1" y="10" width="1" height="2" fill="#1e293b"/>
+          <rect x="14" y="10" width="1" height="2" fill="#1e293b"/>
+          <!-- Cute eyes -->
+          <rect x="5" y="3" width="2" height="2" fill="#ffffff"/>
+          <rect x="9" y="3" width="2" height="2" fill="#ffffff"/>
+          <rect x="6" y="4" width="1" height="1" fill="#0d1321"/>
+          <rect x="9" y="4" width="1" height="1" fill="#0d1321"/>
+          <!-- Orange beak -->
+          <rect x="6" y="5" width="4" height="1" fill="#ff9f1c"/>
+          <rect x="7" y="6" width="2" height="1" fill="#f59e0b"/>
+          <!-- Snowy white belly -->
+          <rect x="5" y="7" width="6" height="6" fill="#ffffff"/>
+          <rect x="6" y="13" width="4" height="1" fill="#e2e8f0"/>
+          <!-- Orange webbed feet -->
+          <rect x="3" y="13" width="4" height="2" fill="#ff9f1c"/>
+          <rect x="9" y="13" width="4" height="2" fill="#ff9f1c"/>
+          <rect x="2" y="14" width="5" height="1" fill="#f59e0b"/>
+          <rect x="9" y="14" width="5" height="1" fill="#f59e0b"/>
         </svg>
         <div>
           <span class="spec-val">linux tinkerer</span>
@@ -721,8 +757,8 @@
 
     // 3. Spring Thief (Haru Dorobou) Sakura Mode — triggered by clicking the pi-note logo
     (function () {
-      const WHITE_SRC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAeCAYAAAAy2w7YAAAA50lEQVR4nNVWUQ6DIAy1BDnFPMp2+HmUeQr5YNkipu2KAQouvi9F815bXgswNEIIIfA1AID4bLTkEdL38Xbf120Nec5/bnqQd1tKUAK/zFCd0VHU6+sprlcJcRK/Rc0rgrMhQh+H4M3jUWIRTpIDklGC4DDSXKjs/VchJxihi1CqvNct3WlCK2oHDNVkSAE3b5zg3Us3bkPAaG2bi6KMaqfCzx71OCqIUC8Bh8ptWokAAGBiPultSyP4Zf66OTqN7GnIgHROXXcEOWX/FGWk6Z8Ig2+TvbLZM5LENBeRQQAh4e5qJXIq3jPii1jtDut4AAAAAElFTkSuQmCC";
-      const PINK_SRC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAeCAYAAAAy2w7YAAAA9ElEQVR4nNWWzQ3DIAyFMWKCTsIcYQGOPXegnnvsAmEOJskKVJEgMi5p+Vf7naIc3rONbQDWCfe0jv4DLSF8i97imOUindksVBl9Ew+o25VhRKlACcZnExnVoEjU6/2R/F9lREWMj5pWBGcTGe0dsh8eFQ5RYhMqkkOU0YnAx0hz4WwSvLegSjTCEKOz8v5v6aYZrWgcME2b4Qw8vGGDDy/d4pcAb23bXIoyqt0Kb2c04qqIjEYZKFRu3ssEtAQsTDe96NkIZrMAWh6dVnXDljSC+eldpxrnpyijlvkJcPyaHJXNkVHKrOUhwhJEIvQV1MtkKi9jQWqefwHc0QAAAABJRU5ErkJggg==";
+      const WHITE_SRC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAeCAYAAAAy2w7YAAABN0lEQVR4nGNkoBL4/+XXf3QxRh42RhibiVLD/0MxNnlWGVu4OAs5hhOjjk3DGYXPQqoBpIDfTw4zku0jfK7+dWMvVnFUi958Jc5wGz+srv7/4P1/ZDOQfYNiEaOCICNy5MFdeWQThiXohhADUIIOhwEolpNjCcXJmxRAODE8+0icSc8g6tjCYunno99YgpduQcc0ZC36tWoxmYnh0QfibHiEUPd/xQV4lmCMMGCkS9CxQgsBoi1iK8mlyEImUhSTWypgxNH/ngOYVcUTIuPoyQfCFmG1gAqAbUItnM1ELUsYSxwYkQ2GsWHBTVTFh2wAPvD7yWFGxhIHeEojq4YlJSH8xqKWheHVJwZ6ACZCCtiWddPHIkrzDwwwMXb5MdLaN3AfYbMMZgk1fMMAsgOZg94KopYldAUAPYOCziCBaUsAAAAASUVORK5CYII=";
+      const PINK_SRC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAeCAYAAAAy2w7YAAABOklEQVR4nGNkoBL4/+jDf3QxRjkBRhibiVLD/0MxNnkvIQO4OAs5hhOjztvAAYXPQqoBpIBt7y4wku0jfK7eeuEAVnFUi669Is7wqDCsrv6/49Z/ZDOQfYNiEaOHGiNy5MFduWwVhiXohhADUIIOhwEolpNjCcXJmxRAODHceUOcSXcg6rzrsujno21YgpduQcc0ZC3a2jSNzMRw7x1xNtxDqPtftAWeJRj7fBjpEnRe0EKAaIu8F9RQZCETKYrJLRUw4uhL1CKMsu7rC+Li6CsBdSy4LKAGCNvRB2czUcsSnmVxjMgGw9iw4Caq4kM2AB/Y9u4CI8+yOHhKI6uGJSUhbMOiluXtKyJLZwoBEyEFmecW0cciSvMPDDDJ7ylipLVv4D7CZhnMEmr4hgFUuCJz0FtB1LKErgAAIS6Ix2mzuXUAAAAASUVORK5CYII=";
 
       const logoEl = document.getElementById("pi-logo");
       const leftCanvas = document.getElementById("branch-left");
