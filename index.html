@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>mel · mldz</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABBUlEQVR4nN2XzQ2DMAyFg4XCpYxQqXv0Z64yQfdq1T0qdYScyqWVD0hWsCEQGyq+IxF+z8SOQ7E7Xb9uRUqLoOFx6z2rz42tgcCIUj6vp6sOR10DYUS0w+8v4lqZE3gKXPaigTnEWbbvO/tc1YCPgndZxl9Qyl40gBWLRRPTZUXFh4KnUEoLKYFzxRHIjvDPBvxIAZobSNkmcCsDmzbQkrZddBpS6KHETURwC8IdbmDVXqnA3Bc1TkFErAGLkZxkIBgJS9sGFuJY7VRwaHKCVQGiGDWieiOqJhTgtmaBV+z/WQY0+581UAt/L1bZ9wxIJrQuoByF9HMaDw4LcSTrVqzB6m34A+FiPDlsrf4hAAAAAElFTkSuQmCC" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
@@ -74,6 +75,19 @@
         -2px -2px 0 #051c3d,
         2px -2px 0 #051c3d,
         -2px 2px 0 #051c3d;
+    }
+
+    .pi-logo {
+      width: 52px;
+      height: 60px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      margin: -4px 0 -2px;
+      transition: transform 0.1s steps(2);
+    }
+
+    .pi-logo:hover {
+      transform: scale(1.12);
     }
 
     .sub-wip {
@@ -197,6 +211,8 @@
     </div>
 
     <h1 class="hero-title">hi, i'm melodize — just call me mel!</h1>
+
+    <img class="pi-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAeCAYAAAAy2w7YAAAA50lEQVR4nNVWUQ6DIAy1BDnFPMp2+HmUeQr5YNkipu2KAQouvi9F815bXgswNEIIIfA1AID4bLTkEdL38Xbf120Nec5/bnqQd1tKUAK/zFCd0VHU6+sprlcJcRK/Rc0rgrMhQh+H4M3jUWIRTpIDklGC4DDSXKjs/VchJxihi1CqvNct3WlCK2oHDNVkSAE3b5zg3Us3bkPAaG2bi6KMaqfCzx71OCqIUC8Bh8ptWokAAGBiPultSyP4Zf66OTqN7GnIgHROXXcEOWX/FGWk6Z8Ig2+TvbLZM5LENBeRQQAh4e5qJXIq3jPii1jtDut4AAAAAElFTkSuQmCC" width="52" height="60" alt="Mel pixel music-note pi emblem" />
 
     <section class="dev-card" aria-label="About Mel">
       <div class="spec-row">
