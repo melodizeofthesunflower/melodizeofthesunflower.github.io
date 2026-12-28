@@ -228,7 +228,7 @@
       text-shadow: 2px 2px 0 rgba(5, 28, 61, 0.78);
       border: 4px solid #ffffff;
       box-shadow:
-        4px 4px 0 #051c3d,
+        -4px 4px 0 #051c3d,
         inset 0 -4px 0 rgba(0, 0, 0, 0.28);
       transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), background-color 0.08s steps(2);
     }
@@ -237,15 +237,15 @@
       content: "";
       position: absolute;
       top: -8px;
-      left: -8px;
-      right: -4px;
+      right: -8px;
+      left: -4px;
       bottom: -4px;
       pointer-events: none;
       border-top: 4px solid transparent;
-      border-left: 4px solid transparent;
-      border-right: 0;
+      border-right: 4px solid transparent;
+      border-left: 0;
       border-bottom: 0;
-      border-image: linear-gradient(135deg, #fff4fa 0%, #ffb7d5 48%, #ff76b2 100%) 1;
+      border-image: linear-gradient(225deg, #fff4fa 0%, #ffb7d5 48%, #ff76b2 100%) 1;
       opacity: 0;
       transition: opacity 0.08s steps(2);
     }
@@ -253,12 +253,12 @@
     .pixel-btn:hover,
     .pixel-btn:focus-visible {
       outline: none;
-      transform: translate(-2px, -2px);
+      transform: translate(2px, -2px);
       background: rgba(18, 38, 78, 0.92);
       border-color: transparent;
-      border-image: linear-gradient(180deg, #67e89d 0%, #2ca368 55%, #165e40 100%) 1;
+      border-image: linear-gradient(180deg, #eafff2 0%, #a8f5c8 50%, #5fe39a 100%) 1;
       box-shadow:
-        6px 6px 0 #051c3d,
+        -6px 6px 0 #051c3d,
         inset 0 -4px 0 rgba(0, 0, 0, 0.25);
     }
 
@@ -268,8 +268,8 @@
     }
 
     .pixel-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0 #051c3d;
+      transform: translate(-3px, 3px);
+      box-shadow: -1px 1px 0 #051c3d;
     }
 
     .pixel-btn svg {
@@ -300,12 +300,12 @@
 
   <main>
     <div class="nyan-wrap">
-      <canvas id="nyan" width="320" height="120" title="Click for turbo!" role="img" aria-label="Animated pixel art Nyan Cat flying with a rainbow trail"></canvas>
+      <canvas id="nyan" width="320" height="120" title="A bit rush?" role="img" aria-label="Animated pixel art Nyan Cat flying with a rainbow trail"></canvas>
     </div>
 
     <h1 class="hero-title"><span class="hero-prompt">&gt;</span>hi, i'm <span class="spring-ombre">melodize</span> — just call me <span class="spring-ombre">mel</span>!</h1>
 
-    <img id="pi-logo" class="pi-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAeCAYAAAAy2w7YAAABN0lEQVR4nGNkoBL4/+XXf3QxRh42RhibiVLD/0MxNnlWGVu4OAs5hhOjjk3DGYXPQqoBpIDfTw4zku0jfK7+dWMvVnFUi958Jc5wGz+srv7/4P1/ZDOQfYNiEaOCICNy5MFdeWQThiXohhADUIIOhwEolpNjCcXJmxRAODE8+0icSc8g6tjCYunno99YgpduQcc0ZC36tWoxmYnh0QfibHiEUPd/xQV4lmCMMGCkS9CxQgsBoi1iK8mlyEImUhSTWypgxNH/ngOYVcUTIuPoyQfCFmG1gAqAbUItnM1ELUsYSxwYkQ2GsWHBTVTFh2wAPvD7yWFGxhIHeEojq4YlJSH8xqKWheHVJwZ6ACZCCtiWddPHIkrzDwwwMXb5MdLaN3AfYbMMZgk1fMMAsgOZg94KopYldAUAPYOCziCBaUsAAAAASUVORK5CYII=" width="52" height="60" title="Click for Spring Thief mode" alt="Mel pixel music-note pi emblem" />
+    <img id="pi-logo" class="pi-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAeCAYAAAAy2w7YAAABN0lEQVR4nGNkoBL4/+XXf3QxRh42RhibiVLD/0MxNnlWGVu4OAs5hhOjjk3DGYXPQqoBpIDfTw4zku0jfK7+dWMvVnFUi958Jc5wGz+srv7/4P1/ZDOQfYNiEaOCICNy5MFdeWQThiXohhADUIIOhwEolpNjCcXJmxRAODE8+0icSc8g6tjCYunno99YgpduQcc0ZC36tWoxmYnh0QfibHiEUPd/xQV4lmCMMGCkS9CxQgsBoi1iK8mlyEImUhSTWypgxNH/ngOYVcUTIuPoyQfCFmG1gAqAbUItnM1ELUsYSxwYkQ2GsWHBTVTFh2wAPvD7yWFGxhIHeEojq4YlJSH8xqKWheHVJwZ6ACZCCtiWddPHIkrzDwwwMXb5MdLaN3AfYbMMZgk1fMMAsgOZg94KopYldAUAPYOCziCBaUsAAAAASUVORK5CYII=" width="52" height="60" title="Wanna see the Spring Thief?" alt="Mel pixel music-note pi emblem" />
 
     <section class="dev-card" aria-label="About Mel">
       <div class="spec-row">
