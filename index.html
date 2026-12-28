@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mldz — under construction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #0c3c78;
+      color: #ffffff;
+      font-family: "Press Start 2P", "Courier New", monospace;
+      overflow-x: hidden;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .nyan-wrap {
+      width: min(640px, 94vw);
+      display: flex;
+      justify-content: center;
+    }
+
+    #nyan {
+      width: 100%;
+      height: auto;
+      max-width: 640px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35));
+    }
+
+    .phrase {
+      max-width: 720px;
+      color: #ffffff;
+      font-size: clamp(12px, 2.3vw, 18px);
+      line-height: 2;
+      letter-spacing: 0.04em;
+      text-shadow:
+        3px 3px 0 #051c3d,
+        -2px -2px 0 #051c3d,
+        2px -2px 0 #051c3d,
+        -2px 2px 0 #051c3d;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 4px;
+    }
+
+    .pixel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #14274e;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: clamp(10px, 1.8vw, 13px);
+      line-height: 1;
+      border: 4px solid #ffffff;
+      box-shadow:
+        0 6px 0 #051c3d,
+        inset 0 -4px 0 rgba(0, 0, 0, 0.28);
+      transition: transform 0.08s steps(2), background-color 0.08s steps(2), border-color 0.08s steps(2);
+    }
+
+    .pixel-btn:hover,
+    .pixel-btn:focus-visible {
+      outline: none;
+      transform: translateY(-3px);
+      background: #1f3b73;
+      border-color: #ffff00;
+      box-shadow:
+        0 9px 0 #051c3d,
+        0 0 0 3px #ff3399,
+        inset 0 -4px 0 rgba(0, 0, 0, 0.28);
+    }
+
+    .pixel-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #051c3d;
+    }
+
+    .pixel-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      shape-rendering: crispEdges;
+    }
+
+    .handle {
+      color: #a8d0ff;
+      font-size: 0.82em;
+    }
+
+    footer {
+      margin-top: 12px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.55);
+      text-shadow: 2px 2px 0 #051c3d;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <main>
+    <div class="nyan-wrap">
+      <canvas id="nyan" width="320" height="120" role="img" aria-label="Animated pixel art Nyan Cat flying with a rainbow trail"></canvas>
+    </div>
+
+    <p class="phrase">
+      this page is underconstruction<br />
+      contact me with the links below
+    </p>
+
+    <nav class="links" aria-label="Contact links">
+      <a class="pixel-btn" href="https://github.com/melodizeofthesunflower" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M5 1h6v1h2v1h1v2h1v5h-1v2h-1v1h-2v1h-1v-2H9v-1h2v-1h1V6h-1V5h-1V4H9v1H7V4H6v1H5v1H4v4h1v1h2v1H6v2H5v-1H3v-1H2v-2H1V5h1V3h1V2h2V1z"/>
+        </svg>
+        <span>GitHub</span>
+        <span class="handle">@melodizeofthesunflower</span>
+      </a>
+
+      <a class="pixel-btn" href="https://x.com/ptdthei" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M2 2h3l3 4 3-4h3l-4.5 6L14 14h-3l-3-4-3 4H2l4.5-6L2 2z"/>
+        </svg>
+        <span>X</span>
+        <span class="handle">@ptdthei</span>
+      </a>
+
+      <a class="pixel-btn" href="https://www.last.fm/user/sunflowermelody" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6 2h8v9h-1v2h-3v-1H9v-2h1V9h2V5H8v7H7v2H4v-1H3v-2h1v-1h2V2z"/>
+        </svg>
+        <span>Last.fm</span>
+        <span class="handle">sunflowermelody</span>
+      </a>
+    </nav>
+
+    <footer>mldz · Melodize</footer>
+  </main>
+
+  <script>
+    // 1. Classic Nyan Cat Pixel Starfield Background
+    (function () {
+      const canvas = document.getElementById("starfield");
+      const ctx = canvas.getContext("2d");
+      const P = 4;
+      let cols = 0;
+      let rows = 0;
+      let stars = [];
+
+      function resize() {
+        canvas.width = Math.ceil(window.innerWidth);
+        canvas.height = Math.ceil(window.innerHeight);
+        cols = Math.ceil(canvas.width / P);
+        rows = Math.ceil(canvas.height / P);
+        const targetCount = Math.max(24, Math.min(70, Math.floor((cols * rows) / 550)));
+        stars = [];
+        for (let i = 0; i < targetCount; i++) {
+          stars.push({
+            x: Math.floor(Math.random() * cols),
+            y: Math.floor(Math.random() * rows),
+            phase: Math.floor(Math.random() * 6),
+            speed: 1 + (i % 2)
+          });
+        }
+      }
+
+      function px(x, y) {
+        ctx.fillRect(x * P, y * P, P, P);
+      }
+
+      function drawStar(s) {
+        const { x, y, phase } = s;
+        ctx.fillStyle = "#ffffff";
+        if (phase === 0) {
+          px(x, y);
+        } else if (phase === 1) {
+          px(x, y - 1); px(x, y + 1); px(x - 1, y); px(x + 1, y);
+        } else if (phase === 2) {
+          px(x, y - 2); px(x, y + 2); px(x - 2, y); px(x + 2, y);
+          px(x, y - 1); px(x, y + 1); px(x - 1, y); px(x + 1, y);
+        } else if (phase === 3) {
+          px(x, y - 3); px(x, y + 3); px(x - 3, y); px(x + 3, y);
+          px(x, y);
+        } else if (phase === 4) {
+          px(x - 2, y - 2); px(x + 2, y - 2); px(x - 2, y + 2); px(x + 2, y + 2);
+          px(x, y - 3); px(x, y + 3); px(x - 3, y); px(x + 3, y);
+        } else {
+          px(x - 2, y - 2); px(x + 2, y - 2); px(x - 2, y + 2); px(x + 2, y + 2);
+        }
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      let tick = 0;
+      setInterval(() => {
+        ctx.fillStyle = "#0c3c78";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        tick++;
+        for (const s of stars) {
+          s.x -= s.speed;
+          if (s.x < -4) {
+            s.x = cols + 4;
+            s.y = Math.floor(Math.random() * rows);
+          }
+          if (tick % 2 === 0) {
+            s.phase = (s.phase + 1) % 6;
+          }
+          drawStar(s);
+        }
+      }, 95);
+    })();
+
+    // 2. Crisp Pixel-Art Animated Nyan Cat Sprite (80x30 pixel grid scaled 4x -> 320x120)
+    (function () {
+      const canvas = document.getElementById("nyan");
+      const ctx = canvas.getContext("2d");
+      const P = 4;
+
+      const RAINBOW = [
+        "#ff0000",
+        "#ff9900",
+        "#ffff00",
+        "#33ff00",
+        "#0099ff",
+        "#6633ff"
+      ];
+
+      function rect(x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x * P, y * P, w * P, h * P);
+      }
+
+      function dot(x, y, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x * P, y * P, P, P);
+      }
+
+      function drawNyan(frame) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const bodyBob = (frame === 1 || frame === 2 || frame === 5) ? 0 : 1;
+        const headX = (frame === 1 || frame === 2 || frame === 3) ? 1 : 0;
+        const headY = (frame === 2 || frame === 3 || frame === 4) ? 1 : 0;
+        const pawShift = frame % 2 === 0 ? 0 : 1;
+
+        // 1. Waving 6-stripe Rainbow Trail
+        const segW = 6;
+        const startX = 2;
+        const endX = 43;
+        const waveFlip = frame % 2;
+        for (let seg = 0; startX + seg * segW < endX; seg++) {
+          const x = startX + seg * segW;
+          const w = Math.min(segW, endX - x);
+          const waveY = ((seg + waveFlip) % 2 === 0) ? 0 : 1;
+          for (let s = 0; s < RAINBOW.length; s++) {
+            rect(x, 8 + s * 2 + waveY, w, 2, RAINBOW[s]);
+          }
+        }
+
+        // 2. Animated Pixel Tail
+        const tx = 36;
+        const ty = 15 + bodyBob;
+        const tailLift = (frame % 4 === 0) ? -1 : (frame % 4 === 2 ? 1 : 0);
+        // Black outline + gray core
+        rect(tx + 3, ty + 1, 3, 4, "#000000");
+        rect(tx + 1, ty + tailLift, 4, 4, "#000000");
+        rect(tx - 1, ty - 1 + tailLift, 3, 3, "#000000");
+        rect(tx + 3, ty + 2, 3, 2, "#999999");
+        rect(tx + 1, ty + 1 + tailLift, 3, 2, "#999999");
+        rect(tx, ty + tailLift, 2, 1, "#999999");
+
+        // 3. Animated 4 Paws
+        const py = 22 + bodyBob;
+        const paws = [
+          41 - pawShift,
+          46 - pawShift,
+          55 + pawShift,
+          60 + pawShift
+        ];
+        for (const px of paws) {
+          rect(px, py, 4, 4, "#000000");
+          rect(px + 1, py, 2, 3, "#999999");
+        }
+
+        // 4. Pop-Tart Body (rounded 1px pixel corners)
+        const bx = 41;
+        const by = 6 + bodyBob;
+        const bw = 21;
+        const bh = 17;
+
+        // Outer black silhouette
+        rect(bx + 1, by, bw - 2, bh, "#000000");
+        rect(bx, by + 1, bw, bh - 2, "#000000");
+
+        // Tan biscuit crust
+        rect(bx + 2, by + 1, bw - 4, bh - 2, "#ffcc99");
+        rect(bx + 1, by + 2, bw - 2, bh - 4, "#ffcc99");
+
+        // Pink frosting
+        rect(bx + 3, by + 2, bw - 6, bh - 4, "#ff99ff");
+        rect(bx + 2, by + 3, bw - 4, bh - 6, "#ff99ff");
+
+        // Hot-pink sprinkles
+        const sprinkles = [
+          [4, 4], [8, 3], [12, 4], [6, 7], [10, 6],
+          [4, 10], [8, 11], [13, 9], [6, 13], [11, 13]
+        ];
+        for (const [sx, sy] of sprinkles) {
+          dot(bx + sx, by + sy, "#ff3399");
+        }
+
+        // 5. Cat Head
+        const hx = 54 + headX;
+        const hy = 9 + bodyBob + headY;
+
+        // Left ear
+        rect(hx + 1, hy - 3, 3, 4, "#000000");
+        rect(hx + 2, hy - 2, 2, 3, "#999999");
+        dot(hx + 4, hy - 1, "#000000");
+
+        // Right ear
+        rect(hx + 12, hy - 3, 3, 4, "#000000");
+        rect(hx + 12, hy - 2, 2, 3, "#999999");
+        dot(hx + 11, hy - 1, "#000000");
+
+        // Head outline
+        rect(hx + 1, hy, 14, 12, "#000000");
+        rect(hx, hy + 1, 16, 10, "#000000");
+        // Head fill
+        rect(hx + 2, hy + 1, 12, 10, "#999999");
+        rect(hx + 1, hy + 2, 14, 8, "#999999");
+        // Connect ears smoothly to head
+        rect(hx + 2, hy, 3, 2, "#999999");
+        rect(hx + 11, hy, 3, 2, "#999999");
+
+        // Eyes (2x2 black + white shine)
+        rect(hx + 4, hy + 4, 2, 2, "#000000");
+        dot(hx + 4, hy + 4, "#ffffff");
+        rect(hx + 11, hy + 4, 2, 2, "#000000");
+        dot(hx + 11, hy + 4, "#ffffff");
+
+        // Nose
+        dot(hx + 9, hy + 6, "#000000");
+
+        // Rosy cheeks
+        rect(hx + 2, hy + 7, 2, 2, "#ff9999");
+        rect(hx + 13, hy + 7, 2, 2, "#ff9999");
+
+        // Cute "w" pixel mouth
+        rect(hx + 5, hy + 8, 7, 1, "#000000");
+        dot(hx + 5, hy + 7, "#000000");
+        dot(hx + 8, hy + 7, "#000000");
+        dot(hx + 11, hy + 7, "#000000");
+      }
+
+      let frame = 0;
+      drawNyan(frame);
+      setInterval(() => {
+        frame = (frame + 1) % 6;
+        drawNyan(frame);
+      }, 90);
+    })();
+  </script>
+</body>
+</html>
