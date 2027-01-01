@@ -246,6 +246,96 @@
       text-shadow: 1px 0 0 currentColor;
     }
 
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 10px;
+      font-size: clamp(10px, 1.7vw, 12px);
+      color: #ffffff;
+    }
+
+    .section-slash {
+      color: #00ddc0;
+      margin-right: 6px;
+    }
+
+    .section-meta {
+      font-size: 9px;
+      color: #9dc6ff;
+    }
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pixel-tag {
+      padding: 6px 10px;
+      font-size: 9px;
+      line-height: 1.2;
+      color: #ffffff;
+      background: rgba(7, 17, 38, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .pixel-tag.lang {
+      border-color: #33e7f7;
+      color: #e6fcff;
+    }
+
+    .pixel-tag.sys {
+      border-color: #ffc6e0;
+      color: #fff4fa;
+    }
+
+    .proj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .proj-item {
+      padding: 12px 14px;
+      background: rgba(7, 17, 38, 0.65);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.08s steps(2);
+    }
+
+    .proj-item:hover {
+      border-color: #00ddc0;
+    }
+
+    .proj-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .proj-name {
+      font-size: clamp(10px, 1.6vw, 11px);
+      color: #ffc6e0;
+    }
+
+    .proj-stack {
+      font-size: 8px;
+      color: #33e7f7;
+    }
+
+    .proj-desc {
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #d6e4ff;
+    }
+
     .links {
       display: flex;
       flex-wrap: wrap;
@@ -610,7 +700,65 @@
       </div>
     </section>
 
-    <p class="sub-wip">full site wip — hit me up below</p>
+    <section class="dev-card" aria-label="Tech stack">
+      <div class="section-head">
+        <span><span class="section-slash">//</span>tech stack</span>
+        <span class="section-meta">systems &amp; linux</span>
+      </div>
+      <div class="tag-grid">
+        <span class="pixel-tag lang">C / C++</span>
+        <span class="pixel-tag lang">Rust</span>
+        <span class="pixel-tag lang">Bash</span>
+        <span class="pixel-tag lang">Qt6 / QML</span>
+        <span class="pixel-tag lang">HTML / CSS / JS</span>
+        <span class="pixel-tag sys">Arch Linux</span>
+        <span class="pixel-tag sys">Wayland / Niri</span>
+        <span class="pixel-tag sys">PipeWire</span>
+        <span class="pixel-tag sys">Git</span>
+      </div>
+    </section>
+
+    <section class="dev-card" aria-label="Software projects">
+      <div class="section-head">
+        <span><span class="section-slash">//</span>projects</span>
+        <span class="section-meta">built on linux</span>
+      </div>
+      <div class="proj-list">
+        <article class="proj-item">
+          <div class="proj-top">
+            <span class="proj-name">rusty-rhythm</span>
+            <span class="proj-stack">rust · tui · mpris2 · cider api</span>
+          </div>
+          <p class="proj-desc">Minimalist terminal music player with local playback, synced LRCLIB lyrics, Apple Music / Cider local API support, Last.fm scrobbling, and a systemd MPRIS2-to-Discord Shelter bridge.</p>
+        </article>
+
+        <article class="proj-item">
+          <div class="proj-top">
+            <span class="proj-name">wayland-autoclicker</span>
+            <span class="proj-stack">c · linux uinput · unix sockets</span>
+          </div>
+          <p class="proj-desc">Zero-dependency Wayland input tool using virtual /dev/uinput pointer devices and Unix domain socket IPC for Niri compositor hotkey toggles.</p>
+        </article>
+
+        <article class="proj-item">
+          <div class="proj-top">
+            <span class="proj-name">sddm-spring-thief-pixel</span>
+            <span class="proj-stack">qt6 qml · canvas · sddm</span>
+          </div>
+          <p class="proj-desc">Custom Qt6 SDDM login theme featuring live Canvas falling pixel sakura petals, bundled pixel typography, and transparent custom QML controls.</p>
+        </article>
+
+        <article class="proj-item">
+          <div class="proj-top">
+            <span class="proj-name">cachyos-niri-tools</span>
+            <span class="proj-stack">bash · d-bus · pipewire dsp</span>
+          </div>
+          <p class="proj-desc">NetworkManager D-Bus captive portal watcher daemon (wifi-portal), native PipeWire WebRTC mic noise-cancellation, and 6-band laptop speaker EQ configs.</p>
+        </article>
+      </div>
+    </section>
+
+    <p class="sub-wip">code, configs &amp; socials</p>
 
     <nav class="links" aria-label="Contact links">
       <a class="pixel-btn" href="https://github.com/melodizeofthesunflower" target="_blank" rel="noopener noreferrer">
